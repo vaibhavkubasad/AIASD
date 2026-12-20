@@ -1,0 +1,1 @@
+ALTER TABLE stops ALTER COLUMN route_id DROP NOT NULL;

@@ -2,13 +2,28 @@
 
 Node.js + Express + PostgreSQL. JWT auth. Layers: routes -> middleware -> controllers -> services -> repositories.
 
+## Structure
+- `backend/` — Node.js + Express + PostgreSQL API (`config/`, `controllers/`, `services/`, `repositories/`, `routes/`, `middleware/`, `errors/`, `db/`, `tests/`, `app.js`, `server.js`)
+- `frontend/` — React + Vite web UI (`src/`, `index.html`, `vite.config.js`)
+- `docs/` — Project documentation
+
 ## Run
+### Backend
 ```
+cd backend
 npm install
 cp .env.example .env            # set JWT_SECRET, DATABASE_URL, ADMIN_*
 npm run migrate
 npm run seed                    # admin (+ demo route/user/card if SEED_DEMO=true)
 npm start
+```
+
+### Frontend (React + Vite)
+```
+cd frontend
+npm install
+npm run dev                     # dev server on http://localhost:5173 (proxies API to :3000)
+# or: npm run build             # outputs frontend/dist served by backend on :3000
 ```
 
 ## Test
